@@ -1,0 +1,7 @@
+*
+!requirements.txt
+!model.py
+!api.py
+!artifacts/
+artifacts/*
+!artifacts/model.json

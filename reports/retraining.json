@@ -1,0 +1,36 @@
+{
+  "run_id": "57c815330b604b10b85e8ffcb976b3f0",
+  "labels": 5345,
+  "incumbent": {
+    "f1": 0.610608020698577,
+    "precision": 0.6407239819004525,
+    "recall": 0.5831960461285008,
+    "average_precision": 0.6883227963427594,
+    "reject_precision": 0.8907363420427553,
+    "reject_count": 421,
+    "accept_miss_rate": 0.019161300455473537,
+    "review_rate": 0.123,
+    "positives": 1214,
+    "n": 15000
+  },
+  "challenger": {
+    "f1": 0.6114761279018834,
+    "precision": 0.6529466791393826,
+    "recall": 0.5749588138385503,
+    "average_precision": 0.6905330502254613,
+    "reject_precision": 0.8978102189781022,
+    "reject_count": 411,
+    "accept_miss_rate": 0.01892571069577509,
+    "review_rate": 0.12366666666666666,
+    "positives": 1214,
+    "n": 15000
+  },
+  "checks": {
+    "f1_gain": false,
+    "rejection_precision": false,
+    "rejection_volume": true,
+    "review_load": true,
+    "accepted_risk": true
+  },
+  "decision": "retain"
+}

@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+.env*
+data/
+state/
+mlruns/
+*.db*
+*.sqlite*
+.wrangler/
+node_modules/
+.ipynb_checkpoints/
+.ruff_cache/

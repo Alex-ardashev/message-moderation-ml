@@ -1,0 +1,25 @@
+name: Offline checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: "*.txt"
+      - run: pip install -r training.txt
+      - run: python -m pytest -q
+      - name: Test the optional container locally
+        run: |
+          docker build -t moderation .
+          docker run --rm -d --name check -p 127.0.0.1:8000:8000 moderation
+          trap 'docker logs check && docker stop check' EXIT
+          curl --retry 8 --retry-connrefused --retry-delay 1 -fsS \
+            -H 'Content-Type: application/json' -d '{"text":"Can we meet tomorrow?"}' \
+            http://127.0.0.1:8000/score | jq -e '.action == "accept"'

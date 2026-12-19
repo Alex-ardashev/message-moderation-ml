@@ -1,0 +1,50 @@
+{
+  "revision": "f2970eb3a55777454c94069077cc8d9b5866312d",
+  "selected": "word-1gram-v1",
+  "test": {
+    "f1": 0.6555834378920954,
+    "precision": 0.6879526003949967,
+    "recall": 0.6261234272019173,
+    "average_precision": 0.7156962343647357,
+    "reject_precision": 0.8874172185430463,
+    "reject_count": 604,
+    "accept_miss_rate": 0.017920301815609527,
+    "review_rate": 0.1216,
+    "positives": 1669,
+    "n": 20000
+  },
+  "experiments": [
+    {
+      "version": "word-1gram-v1",
+      "run_id": "6cba57a7fda74d378320fc30736649c6",
+      "tune": {
+        "f1": 0.6561567959096719,
+        "precision": 0.6993642143505904,
+        "recall": 0.6179775280898876,
+        "average_precision": 0.7106569958532507,
+        "reject_precision": 0.9021739130434783,
+        "reject_count": 460,
+        "accept_miss_rate": 0.01894621467157285,
+        "review_rate": 0.1178,
+        "positives": 1246,
+        "n": 15000
+      }
+    },
+    {
+      "version": "word-2gram-v1",
+      "run_id": "12790bc30fe943ca879d2efdc91694c5",
+      "tune": {
+        "f1": 0.6336311941510967,
+        "precision": 0.6414473684210527,
+        "recall": 0.6260032102728732,
+        "average_precision": 0.6882853983152435,
+        "reject_precision": 0.9,
+        "reject_count": 400,
+        "accept_miss_rate": 0.02024195461374239,
+        "review_rate": 0.1302,
+        "positives": 1246,
+        "n": 15000
+      }
+    }
+  ]
+}
