@@ -7,8 +7,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -20,6 +20,7 @@ jobs:
           docker build -t moderation .
           docker run --rm -d --name check -p 127.0.0.1:8000:8000 moderation
           trap 'docker logs check && docker stop check' EXIT
-          curl --retry 8 --retry-connrefused --retry-delay 1 -fsS \
+          curl --retry 15 --retry-all-errors --retry-delay 1 -fsS -o /dev/null http://127.0.0.1:8000/openapi.json
+          curl -fsS \
             -H 'Content-Type: application/json' -d '{"text":"Can we meet tomorrow?"}' \
             http://127.0.0.1:8000/score | jq -e '.action == "accept"'
